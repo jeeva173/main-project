@@ -371,12 +371,13 @@ const RegisterForm = ({ onSuccess }) => {
         </button>
       </form>
 
+      {/* Google OAuth removed - manual registration only
       <div className="flex justify-center mt-6">
         <GoogleOAuthProvider clientId={clientId}>
           <GoogleLogin
             onSuccess={handleGoogleSuccess}
             onError={() => setError("Google login failed")}
-            useOneTap // Optional
+            useOneTap
           />
         </GoogleOAuthProvider>
       </div>
@@ -403,6 +404,7 @@ const RegisterForm = ({ onSuccess }) => {
           </button>
         </form>
       )}
+      */}
 
       <div className="mt-6 text-center">
         <p className="text-sm text-gray-600">

@@ -9,10 +9,31 @@ export const AuthProvider = ({ children }) => {
   const dispatch = useDispatch();
   const { user, loading, error, isAuthenticated } = useSelector(state => state.auth);
 
-  // No need to check localStorage as Redux is handling it in the authSlice
+  // Fetch fresh user data from API on mount to keep role and other fields in sync
   useEffect(() => {
-    // Set loading to false after initial load
-    dispatch(setReduxLoading(false));
+    const syncUserData = async () => {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        dispatch(setReduxLoading(false));
+        return;
+      }
+      
+      try {
+        const response = await authService.getCurrentUser();
+        if (response.user) {
+          dispatch(setReduxUser(response.user));
+        }
+      } catch (err) {
+        // Token might be expired or invalid — log the user out
+        console.error('Failed to sync user data:', err);
+        dispatch(reduxLogout());
+        authService.logout();
+      } finally {
+        dispatch(setReduxLoading(false));
+      }
+    };
+
+    syncUserData();
   }, [dispatch]);
 
   // Login function

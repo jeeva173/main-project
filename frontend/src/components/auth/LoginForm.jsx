@@ -245,6 +245,7 @@ const LoginForm = ({ onSuccess }) => {
             </button>
           </form>
 
+          {/* Google OAuth removed - manual login only
           <div className="flex justify-center mt-6">
             <GoogleOAuthProvider clientId={clientId}>
               <GoogleLogin
@@ -254,6 +255,7 @@ const LoginForm = ({ onSuccess }) => {
               />
             </GoogleOAuthProvider>
           </div>
+          */}
 
           <div className="mt-6 text-center">
             <p className="text-sm text-black">
